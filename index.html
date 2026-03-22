@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* TITLE */
+.title {
+  position: absolute;
+  top: 35%;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 48px;
+  text-shadow: 0 0 25px #ff4d6d, 0 0 50px #ff4d6d;
+}
+
+/* BUTTONS */
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff4d6d;
+}
+
+/* PLAY MUSIC */
+.play-btn {
+  top: 52%;
+  background: #ff4d6d;
+  color: white;
+}
+
+/* NEXT BUTTON */
+.next-btn {
+  top: 62%;
+  background: white;
+  color: black;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎧 SONG -->
+<audio id="music" loop>
+  <source src="https://www.dropbox.com/scl/fi/kn4vpjterk112613c3e4w/Your-Eyes.mp3?rlkey=xk1l6kjsp9a9om76o0tmkfbvi&st=dmqz5pnz&dl=1" type="audio/mp3">
+</audio>
+
+<canvas id="canvas"></canvas>
+
+<div class="title">
+🎂 Happy Birthday Meri Pyari Alishuu 🎂
+</div>
+
+<!-- 🎧 PLAY BUTTON -->
+<button class="btn play-btn" onclick="playMusic()">
+Play Music 🎧
+</button>
+
+<!-- ❤️ NEXT -->
+<button class="btn next-btn" onclick="goNext()">
+Continue ❤️
+</button>
+
+<script>
+// 🎧 PLAY MUSIC BUTTON
+function playMusic() {
+  const music = document.getElementById("music");
+  music.volume = 0.6;
+  music.play();
+}
+
+// NEXT PAGE
+function goNext() {
+  window.location.href = "page2.html";
+}
+
+// FIREWORKS
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let fireworks = [];
+let particles = [];
+
+function Firework() {
+  this.x = Math.random() * canvas.width;
+  this.y = canvas.height;
+  this.targetY = Math.random() * canvas.height / 2;
+  this.color = `hsl(${Math.random()*360},100%,50%)`;
+}
+
+Firework.prototype.update = function() {
+  this.y -= 5;
+  if (this.y <= this.targetY) {
+    for (let i = 0; i < 35; i++) {
+      particles.push(new Particle(this.x, this.y, this.color));
+    }
+    fireworks.splice(fireworks.indexOf(this), 1);
+  }
+}
+
+Firework.prototype.draw = function() {
+  ctx.beginPath();
+  ctx.arc(this.x, this.y, 3, 0, Math.PI*2);
+  ctx.fillStyle = this.color;
+  ctx.fill();
+}
+
+function Particle(x, y, color) {
+  this.x = x;
+  this.y = y;
+  this.color = color;
+  this.angle = Math.random() * Math.PI * 2;
+  this.speed = Math.random() * 6;
+  this.life = 100;
+}
+
+Particle.prototype.update = function() {
+  this.x += Math.cos(this.angle) * this.speed;
+  this.y += Math.sin(this.angle) * this.speed;
+  this.life--;
+}
+
+Particle.prototype.draw = function() {
+  ctx.globalAlpha = this.life / 100;
+  ctx.beginPath();
+  ctx.arc(this.x, this.y, 2, 0, Math.PI*2);
+  ctx.fillStyle = this.color;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  if (Math.random() < 0.06) {
+    fireworks.push(new Firework());
+  }
+
+  fireworks.forEach(f => { f.update(); f.draw(); });
+
+  particles.forEach((p,i) => {
+    p.update(); p.draw();
+    if (p.life <= 0) particles.splice(i,1);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

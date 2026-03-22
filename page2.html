@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🤎</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #d2b48c, #c8a27c);
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 40px 20px;
+  text-align: center;
+  color: #4b2e2e;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+/* TEXT SPACING */
+.container p {
+  margin: 25px 0 10px;
+  animation: fadeIn 1s ease;
+}
+
+/* IMAGES */
+.container img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  margin: 15px auto 30px;
+  display: block;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.container img:hover {
+  transform: scale(1.05);
+}
+
+/* FADE IN */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1;}
+}
+
+/* FLOATING EMOJIS */
+.emoji {
+  position: fixed;
+  font-size: 24px;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.3);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p>My love 🤎</p>
+
+  <p>Sending you infinite hugs 🤗</p>
+  <img src="images/hug.jpg" alt="hugs">
+
+  <p>and lots of kisses 😘</p>
+  <img src="images/kiss.jpg" alt="kiss">
+
+  <p>
+    No matter what happens…<br>
+    I’m always here for you 🤍
+  </p>
+
+  <p>ek pyari si smile plzz 😊</p>
+  <img src="images/smile.jpg" alt="smile">
+
+  <p>You’re safe with me… always 🫶</p>
+
+  <img src="images/my rose.jpg" alt="rose">
+
+  <p>meri pyari rose ke liye bhi yelo rose 🫣🌹</p>
+  <img src="images/rose.jpg" alt="rosep">
+
+</div>
+
+<script>
+const emojis = ["😘","❤️","💋","🫶"];
+
+/* SMOOTH FLOATING */
+setInterval(() => {
+  let e = document.createElement("div");
+  e.className = "emoji";
+  e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+
+  e.style.left = Math.random()*100 + "vw";
+  e.style.animationDuration = (3 + Math.random()*2) + "s";
+
+  document.body.appendChild(e);
+
+  setTimeout(() => e.remove(), 5000);
+
+}, 300);
+</script>
+
+</body>
+</html>
